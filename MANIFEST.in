@@ -1,0 +1,3 @@
+# The gallery media are for the README on GitHub, not for the package.
+prune docs/media
+prune .github
