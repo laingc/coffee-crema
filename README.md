@@ -68,7 +68,7 @@ summation-by-parts operators and reflecting walls) that writes such a file.
 | `crema figure`: the five components of the scattering run over the whole conformal spacetime, and what reaches I⁺ | `crema render`: the piecewise polynomial data (Fig. 18) |
 | ![Data computed on past null infinity](docs/media/bumps-components.png) | ![The exact solution, psi 2](docs/media/exact-diagram.png) |
 | `crema figure`: data computed on I⁻ (Fig. 16) | `crema render --scene diagram --component 2`: the exact solution (Fig. 15) |
-| ![Two pulses in a box](docs/media/wave2d.gif) | ![Advection of a Gaussian](docs/media/advection1d.png) |
+| ![Two pulses in a box](docs/media/wave2d.png) | ![Advection of a Gaussian](docs/media/advection1d.png) |
 | A 2D COFFEE run (`examples/wave2d.py`) | A 1D COFFEE run (`systems/OneDAdvection_sbp`) |
 
 ## Reading the spin-2 animation

@@ -35,8 +35,7 @@ gallery: data
 	$(CREMA) render data/exact.h5 --scene diagram --component 2 --out out/exact-diagram.mp4 \
 		--poster docs/media/exact-diagram.png --poster-at 0.8 --seconds 12
 	$(CREMA) render data/wave2d.hdf --labels '\pi,\psi_x,\psi_y' --title "Two pulses in a box" \
-		--out out/wave2d.mp4 --poster docs/media/wave2d.png --poster-at 1.5 \
-		--gif docs/media/wave2d.gif --gif-width 720
+		--out out/wave2d.mp4 --poster docs/media/wave2d.png --poster-at 1.5
 	for d in $(SPIN2); do $(CREMA) figure data/$$d.h5 --out docs/media/$$d-components.png; done
 
 test:
