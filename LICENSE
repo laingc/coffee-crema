@@ -20,5 +20,17 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+Citation
+
+If you publish work that uses coffee-crema, including figures or animations
+made with it, please cite it:
+
+    Christopher Laing (2026). coffee-crema: animations and still figures
+    from COFFEE output. https://github.com/laingc/coffee-crema
+
+CITATION.cff and the README give the BibTeX entry. Please keep this notice
+with copies of the software. It is a request and does not change the terms of
+the licence above.
+
 The IBM Plex fonts in src/crema/fonts are licensed separately under the SIL
 Open Font License 1.1 (src/crema/fonts/OFL.txt).

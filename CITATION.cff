@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you publish figures or videos made with coffee-crema, please cite it as below."
+type: software
+title: "coffee-crema: animations and still figures from COFFEE output"
+authors:
+  - family-names: Laing
+    given-names: Christopher
+    affiliation: University of Canterbury
+version: 0.1.0
+date-released: 2026-12-06
+repository-code: "https://github.com/laingc/coffee-crema"
+license: MIT
+keywords:
+  - COFFEE
+  - numerical relativity
+  - conformal infinity
+  - gravitational radiation
+  - scientific visualisation

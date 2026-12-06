@@ -20,6 +20,8 @@ crema reads two kinds of file:
   infinity, to future null infinity. `crema spin2` runs those evolutions with COFFEE and writes
   the files.
 
+If you publish figures or videos made with crema, please [cite it](#citing).
+
 ## Install
 
 You need Python 3.10 or later and ffmpeg. If ffmpeg is not on your `PATH`, the `ffmpeg`
@@ -122,6 +124,30 @@ uv venv && uv pip install -e ".[dev]"
 make test COFFEE_GR=../coffee-gr      # without COFFEE_GR the spin-2 test is skipped
 make lint
 ```
+
+## Citing
+
+If you publish work that uses crema, including figures or animations made with it, please
+cite it. GitHub's **Cite this repository** button gives the same reference from
+[CITATION.cff](CITATION.cff).
+
+```bibtex
+@software{laing_crema_2026,
+  author  = {Laing, Christopher},
+  title   = {{coffee-crema}: animations and still figures from {COFFEE} output},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/laingc/coffee-crema}
+}
+```
+
+Some BibTeX styles do not print `@software` entries or the `url` field. For those, change the
+entry type to `@misc` and add `howpublished = {\url{https://github.com/laingc/coffee-crema}}`.
+
+If you render the spin-2 runs, please also cite [COFFEE](https://github.com/coffee-gr/coffee)
+and the paper that the runs come from: M. Barrer, J. Frauendiener, J. Hennig, O. Markwell,
+C. Stevens and J. Thompson-Fawcett, *Fully global numerical evolutions of the linearised spin-2
+equation*, arXiv:2608.01541 (2026).
 
 ## Licence
 
