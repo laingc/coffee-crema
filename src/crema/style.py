@@ -12,6 +12,9 @@ Roles:
 * ``espresso``: diverging map for signed fields. Blue below zero, amber above,
   a dark neutral grey at zero, so that a field at rest is dark and waves glow.
 * ``crema``: sequential map for magnitudes, from roast-dark to cream.
+* ``latte``: diverging map for print. The same blue and amber as espresso, but
+  with a light neutral middle, so that the reference value is quiet on white
+  paper. On paper, use ``crema_r`` (cream to roast) for magnitudes.
 """
 
 from __future__ import annotations
@@ -112,6 +115,21 @@ def espresso_colours(n=N_COLOURS):
     return np.concatenate([cool, warm])
 
 
+LATTE_MID_L = 0.97
+LATTE_END_L = 0.38
+
+
+def latte_colours(n=N_COLOURS):
+    """Diverging map for white paper: lightness falls from the middle outwards."""
+    u = np.linspace(0.0, 1.0, n // 2)
+    L = LATTE_MID_L - (LATTE_MID_L - LATTE_END_L) * u**0.9
+    # Chroma rises from 0 at the midpoint; a little hue drift deepens the ends.
+    C = 0.16 * np.clip(u / 0.6, 0, 1) ** 0.9
+    cool = oklch(L, C, COOL_HUE + 10.0 * u**2)[::-1]
+    warm = oklch(L, C, WARM_HUE - 12.0 * u**2)
+    return np.concatenate([cool, warm])
+
+
 def crema_colours(n=N_COLOURS):
     u = np.linspace(0.0, 1.0, n)
     L = 0.185 + 0.78 * u**0.95
@@ -125,14 +143,16 @@ def _make_cmaps():
 
     esp = ListedColormap(espresso_colours(), name="espresso")
     cre = ListedColormap(crema_colours(), name="crema")
-    return {"espresso": esp, "espresso_r": esp.reversed(), "crema": cre, "crema_r": cre.reversed()}
+    lat = ListedColormap(latte_colours(), name="latte")
+    maps = {"espresso": esp, "crema": cre, "latte": lat}
+    return {**maps, **{f"{k}_r": m.reversed() for k, m in maps.items()}}
 
 
 _CMAPS = None
 
 
 def cmap(name):
-    """The crema colour maps by name: espresso (diverging) or crema."""
+    """The crema colour maps by name: espresso, latte (diverging) or crema, or their _r."""
     global _CMAPS
     if _CMAPS is None:
         _CMAPS = _make_cmaps()
@@ -142,7 +162,7 @@ def cmap(name):
 def register_cmaps():
     import matplotlib
 
-    for name in ("espresso", "espresso_r", "crema", "crema_r"):
+    for name in ("espresso", "espresso_r", "crema", "crema_r", "latte", "latte_r"):
         if name not in matplotlib.colormaps:
             matplotlib.colormaps.register(cmap(name), name=name)
 

@@ -95,7 +95,8 @@ summation-by-parts operators and reflecting walls) that writes such a file.
 - **Colour maps** built in OKLCH: *espresso* (diverging, blue against amber, with a dark
   neutral middle so that zero is quiet on a dark background) and *crema* (sequential, from
   roast to cream). In both, lightness rises steadily with the size of the value, and the
-  tests check it.
+  tests check it. For print, *latte* has the blue and amber of espresso with a light
+  neutral middle, and *crema_r* runs from cream to roast.
 - **Bloom:** bright regions get screen-blended Gaussian halos at three scales, and lines are
   drawn over wider, fainter copies of themselves.
 - **Type:** IBM Plex Sans and Mono are bundled, so frames look the same on every machine.
@@ -116,6 +117,48 @@ render(scene_for(load_coffee("run.hdf")), out="run.mp4")
 
 Scenes are ordinary matplotlib figures with an `update(state)` method, built from panels
 (`DiagramPanel`, `DiscPanel`, `ScriTrace`) in `crema.panels`.
+
+## Journal plots
+
+`crema.paper` renders convergence curves, timings and other supplied data for print.
+It uses a white background, darker versions of the component colours, and the bundled
+IBM Plex fonts. PDF and SVG curves stay as vectors. PDF fonts are embedded.
+
+```python
+from crema import paper
+
+fig, ax = paper.subplots(figsize=(3.4, 2.6))
+ax.loglog(points, error, "o--", label="GL2")
+ax.set_xlabel("radial points")
+ax.set_ylabel("maximum error")
+ax.legend()
+paper.save(fig, "convergence.pdf")
+```
+
+Supply the data, axis scales and labels explicitly. crema does not normalise values or
+choose a logarithmic scale. Use markers or line styles as well as colours to identify series.
+`paper.save` accepts PDF, SVG and PNG, and records the renderer in the file metadata.
+
+For an existing Matplotlib script, call `paper.apply()` before creating its figures, then
+replace `fig.savefig(...)` with `paper.save(fig, ...)`. Use `with paper.theme():` to restore
+the previous style after a plotting block. `paper.subplots` accepts Matplotlib's subplot
+arguments. Pass `layout=None` if the script arranges its own panels and legends.
+
+For maps and other 2D plots, the theme registers two colour maps for white paper:
+`paper.SEQUENTIAL` (`crema_r`, the default for images: cream for small values, roast for
+large) and `paper.DIVERGING` (`latte`: blue below a reference value, amber above, light at
+the reference). Centre a diverging map on the value that matters, such as zero or the
+design order of a convergence rate:
+
+```python
+from matplotlib.colors import LogNorm, Normalize
+
+ax.pcolormesh(t_edges, r_edges, error, cmap=paper.SEQUENTIAL, norm=LogNorm(1e-10, 1e-4))
+ax.pcolormesh(t_edges, r_edges, rate, cmap=paper.DIVERGING, norm=Normalize(2, 6))  # 4 is white
+```
+
+Pass `rasterized=True` to `pcolormesh` for large grids, so that the PDF stays small while
+the axes and text stay vector.
 
 ## Development
 

@@ -22,6 +22,22 @@ def test_espresso_is_diverging_with_dark_neutral_middle():
     assert c[0][2] > c[0][0] and c[-1][0] > c[-1][2]
 
 
+def test_latte_is_diverging_with_light_neutral_middle():
+    c = style.latte_colours(257)
+    assert np.all((c >= 0) & (c <= 1))
+    L = style.oklch_lightness(c)
+    mid = len(L) // 2
+    assert L[mid] == pytest.approx(style.LATTE_MID_L, abs=0.01)
+    # Each arm darkens outwards, and the two arms match in lightness.
+    assert np.all(np.diff(L[mid:]) <= 1e-9)
+    assert np.all(np.diff(L[:mid]) >= -1e-9)
+    np.testing.assert_allclose(L[:mid][::-1], L[mid:], atol=0.01)
+    assert L[0] < 0.45 and L[-1] < 0.45
+    # The middle is neutral, the ends are not: blue below, amber above.
+    assert np.ptp(c[mid]) < 0.02
+    assert c[0][2] > c[0][0] + 0.2 and c[-1][0] > c[-1][2] + 0.2
+
+
 def test_crema_is_sequential():
     c = style.crema_colours(256)
     assert np.all((c >= 0) & (c <= 1))
