@@ -31,7 +31,7 @@ dev = ["coffee-crema[test,coffee-jax]", "ruff>=0.6"]
 crema = "crema.cli:main"
 
 [project.urls]
-Source = "https://github.com/laingc/coffee-crema"
+Source = "https://github.com/coffee-gr/coffee-crema"
 COFFEE = "https://github.com/coffee-gr/coffee"
 
 [tool.setuptools.packages.find]

@@ -7,7 +7,7 @@ made to look good on a big screen.
 
 *The scattering run of arXiv:2608.01541 (Fig. 17), computed with COFFEE 0.4.0 and rendered
 with `crema render`. The full 1080p video is in the
-[release assets](https://github.com/laingc/coffee-crema/releases).*
+[release assets](https://github.com/coffee-gr/coffee-crema/releases).*
 
 crema reads two kinds of file:
 
@@ -28,7 +28,7 @@ You need Python 3.10 or later and ffmpeg. If ffmpeg is not on your `PATH`, the `
 extra installs a copy.
 
 ```sh
-pip install "coffee-crema[coffee] @ git+https://github.com/laingc/coffee-crema"
+pip install "coffee-crema[coffee] @ git+https://github.com/coffee-gr/coffee-crema"
 ```
 
 The `coffee` extra installs COFFEE (`coffeegrinder` on PyPI), which you need only to run
@@ -180,12 +180,12 @@ cite it. GitHub's **Cite this repository** button gives the same reference from
   title   = {{coffee-crema}: animations and still figures from {COFFEE} output},
   year    = {2026},
   version = {0.1.0},
-  url     = {https://github.com/laingc/coffee-crema}
+  url     = {https://github.com/coffee-gr/coffee-crema}
 }
 ```
 
 Some BibTeX styles do not print `@software` entries or the `url` field. For those, change the
-entry type to `@misc` and add `howpublished = {\url{https://github.com/laingc/coffee-crema}}`.
+entry type to `@misc` and add `howpublished = {\url{https://github.com/coffee-gr/coffee-crema}}`.
 
 If you render the spin-2 runs, please also cite [COFFEE](https://github.com/coffee-gr/coffee)
 and the paper that the runs come from: M. Barrer, J. Frauendiener, J. Hennig, O. Markwell,
